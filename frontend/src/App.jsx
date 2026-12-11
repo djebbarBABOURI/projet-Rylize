@@ -15,7 +15,7 @@ function App() {
   const { authUtilisateur } = useAuthContext();
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-app">
       <Navbar />
       <div className=''>
         <Toaster
@@ -24,8 +24,8 @@ function App() {
           containerStyle={{ zIndex: 1001 }}
         />
       </div>
-      {/* Conteneur pour le contenu qui doit être centré */}
-      <div className="h-full w-full flex-grow flex items-center justify-center p-4">
+      {/* Conteneur du contenu : en colonne pour que les pages ne dépassent jamais la largeur de l'écran */}
+      <main className="w-full flex-grow flex flex-col items-center justify-center p-2 sm:p-4">
         <Routes>
           <Route path='/' element={authUtilisateur ? <Home /> : <Navigate to="/connexion" />} />
           <Route path='/inscription' element={authUtilisateur ? <Navigate to='/' /> : <Inscription />} />
@@ -37,7 +37,7 @@ function App() {
           {/* Gestion des routes non existantes */}
           <Route path="*" element={<Unfound />} />
         </Routes>
-      </div>
+      </main>
     </div>
   );
 }

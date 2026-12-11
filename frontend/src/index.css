@@ -4,6 +4,23 @@
 
 body {
     min-height: 100vh; /* Prend au moins toute la hauteur de l'écran */
+    min-height: 100dvh; /* sur mobile : ignore la barre d'adresse qui apparaît/disparaît */
     margin: 0; /* Supprime la marge par défaut */
     background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), linear-gradient(to right, #91d1f3 0%, #d3eefb 100%);
+}
+
+/* Hauteur minimale de l'application (dvh = hauteur réellement visible sur mobile) */
+.min-h-app {
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+/* iOS Safari zoome automatiquement sur les champs dont la police est < 16px :
+   on force 16px sur petits écrans pour éviter ce zoom intempestif à la saisie. */
+@media (max-width: 639px) {
+    .input,
+    .select,
+    .textarea {
+        font-size: 16px;
+    }
 }
