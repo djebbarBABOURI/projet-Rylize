@@ -17,9 +17,9 @@ const Inscription = () => {
         await inscription(inputs);
     }
     return (
-        <div className='flex flex-col items-center justify-center min-w-96 mx-auto'>
-            <div className='h-full w-full p-6 bg-white rounded-lg shadow-lg transition-shadow duration-300 hover:shadow-xl'>
-                <h1 className='text-3xl font-semibold text-gray-800 text-center mb-6'>
+        <div className='w-full max-w-2xl mx-auto'>
+            <div className='h-full w-full p-4 sm:p-6 bg-white rounded-lg shadow-lg transition-shadow duration-300 hover:shadow-xl'>
+                <h1 className='text-2xl sm:text-3xl font-semibold text-gray-800 text-center mb-6'>
                     Inscription
                 </h1>
 
