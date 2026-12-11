@@ -1,3 +1,4 @@
+<img src="frontend/public/logo.svg" height="48" alt="Rylize">
 # Rylize — suivi de dépenses personnelles
 
 Rylize est une application web (stack **MERN** : MongoDB, Express, React, Node.js) pour enregistrer, catégoriser et analyser ses dépenses au quotidien. Elle aide à comprendre ses habitudes de consommation grâce à des statistiques calculées par MongoDB, des graphiques et des budgets mensuels avec alertes.

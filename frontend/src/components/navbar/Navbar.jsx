@@ -63,7 +63,10 @@ export const Navbar = () => {
                     </svg>
                 </button>
 
-                <Link to="/" className="btn btn-ghost px-2 text-xl normal-case text-black">Rylize</Link>
+                <Link to="/" className="btn btn-ghost px-2" aria-label="Rylize, accueil">
+                    <img src="/logo-icon.svg" alt="" className="h-9 w-9 sm:hidden" />
+                    <img src="/logo.svg" alt="Rylize" className="hidden sm:block h-9 w-auto" />
+                </Link>
 
                 {/* Menu horizontal (≥ 1024px) */}
                 {authUtilisateur && (

@@ -19,6 +19,7 @@ const Inscription = () => {
     return (
         <div className='w-full max-w-2xl mx-auto'>
             <div className='h-full w-full p-4 sm:p-6 bg-white rounded-lg shadow-lg transition-shadow duration-300 hover:shadow-xl'>
+                <img src="/logo-icon.svg" alt="Rylize" className="h-14 w-14 mx-auto mb-4" />
                 <h1 className='text-2xl sm:text-3xl font-semibold text-gray-800 text-center mb-6'>
                     Inscription
                 </h1>
