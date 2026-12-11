@@ -2,10 +2,10 @@
 import { capitaliser, formaterMontant } from "../utils.js";
 
 const Carte = ({ titre, valeur, detail, classeValeur = "" }) => (
-    <div className="stat bg-white rounded-lg shadow p-4">
-        <div className="stat-title text-gray-500">{titre}</div>
-        <div className={`stat-value text-2xl ${classeValeur}`}>{valeur}</div>
-        {detail && <div className="stat-desc">{detail}</div>}
+    <div className="stat bg-white rounded-lg shadow p-4 min-w-0">
+        <div className="stat-title text-gray-500 whitespace-normal">{titre}</div>
+        <div className={`stat-value text-xl sm:text-2xl whitespace-normal break-words ${classeValeur}`}>{valeur}</div>
+        {detail && <div className="stat-desc whitespace-normal">{detail}</div>}
     </div>
 );
 

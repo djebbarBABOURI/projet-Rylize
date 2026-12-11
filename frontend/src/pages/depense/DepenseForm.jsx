@@ -73,10 +73,10 @@ const DepenseForm = ({ depense, isAjoutDepense, reloadData }) => {
     };
 
     return (
-        <div className='flex items-center justify-center min-w-96 mx-auto'>
-            <div className='h-full w-full p-6 bg-white rounded-lg transition-shadow duration-300'>
+        <div className='w-full mx-auto'>
+            <div className='h-full w-full p-0 sm:p-4 bg-white rounded-lg transition-shadow duration-300'>
                 <div className="w-full mb-4">
-                    <h2 className="font-bold text-xl w-full">{isAjoutDepense ? "Ajouter Dépense" : "Modifier Dépense"}</h2>
+                    <h2 className="font-bold text-xl w-full pr-8">{isAjoutDepense ? "Ajouter Dépense" : "Modifier Dépense"}</h2>
                     <hr className="border-t-2 border-gray-300 mt-2" />
                 </div>
                 <form className='space-y-4' onSubmit={handleSubmit}>

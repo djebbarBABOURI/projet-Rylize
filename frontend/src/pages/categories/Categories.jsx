@@ -30,11 +30,15 @@ const LigneCategorie = ({ categorie, onChange }) => {
     };
 
     return (
-        <div className="flex items-center gap-2">
-            <input type="color" value={couleur} onChange={(e) => setCouleur(e.target.value)} className="w-10 h-10 rounded cursor-pointer" aria-label="Couleur" />
-            <input className="input input-bordered flex-1 capitalize" value={nom} onChange={(e) => setNom(e.target.value)} maxLength={50} aria-label="Nom de la catégorie" />
-            <button className="btn btn-sm bg-blue-600 text-white hover:bg-blue-700" disabled={!modifiee || !nom.trim()} onClick={enregistrer}>Enregistrer</button>
-            <button className="btn btn-sm btn-ghost text-red-600" onClick={supprimer}>Supprimer</button>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 p-3 sm:p-0 border border-gray-200 sm:border-0 rounded-lg">
+            <div className="flex items-center gap-2 flex-1 min-w-0">
+                <input type="color" value={couleur} onChange={(e) => setCouleur(e.target.value)} className="w-10 h-10 shrink-0 rounded cursor-pointer" aria-label="Couleur" />
+                <input className="input input-bordered flex-1 min-w-0 capitalize" value={nom} onChange={(e) => setNom(e.target.value)} maxLength={50} aria-label="Nom de la catégorie" />
+            </div>
+            <div className="flex items-center justify-end gap-2">
+                <button className="btn btn-sm bg-blue-600 text-white hover:bg-blue-700" disabled={!modifiee || !nom.trim()} onClick={enregistrer}>Enregistrer</button>
+                <button className="btn btn-sm btn-ghost text-red-600" onClick={supprimer}>Supprimer</button>
+            </div>
         </div>
     );
 };
@@ -57,14 +61,14 @@ const Categories = () => {
     };
 
     return (
-        <div className="w-full p-8 bg-white shadow-lg rounded-lg max-w-2xl mx-auto">
+        <div className="w-full p-4 sm:p-8 bg-white shadow-lg rounded-lg max-w-2xl mx-auto">
             <h2 className="font-bold text-xl mb-4">Mes catégories</h2>
             <hr className="border-t-2 border-gray-300 mb-4" />
 
             <form onSubmit={ajouter} className="flex items-center gap-2 mb-6">
-                <input type="color" value={couleur} onChange={(e) => setCouleur(e.target.value)} className="w-10 h-10 rounded cursor-pointer" aria-label="Couleur de la nouvelle catégorie" />
-                <input className="input input-bordered flex-1" placeholder="Nouvelle catégorie (ex. abonnements)" value={nom} onChange={(e) => setNom(e.target.value)} maxLength={50} required />
-                <button className="btn bg-blue-600 text-white hover:bg-blue-700">Ajouter</button>
+                <input type="color" value={couleur} onChange={(e) => setCouleur(e.target.value)} className="w-10 h-10 shrink-0 rounded cursor-pointer" aria-label="Couleur de la nouvelle catégorie" />
+                <input className="input input-bordered flex-1 min-w-0" placeholder="Nouvelle catégorie (ex. abonnements)" value={nom} onChange={(e) => setNom(e.target.value)} maxLength={50} required />
+                <button className="btn bg-blue-600 text-white hover:bg-blue-700 shrink-0">Ajouter</button>
             </form>
 
             {loading ? (

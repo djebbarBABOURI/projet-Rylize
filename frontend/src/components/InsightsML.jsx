@@ -11,7 +11,7 @@ const LIBELLES_MODELE = {
 const CartePrevision = ({ prevision }) => {
     const total = prevision?.total;
     return (
-        <div className="bg-white rounded-lg shadow p-4">
+        <div className="bg-white rounded-lg shadow p-4 min-w-0">
             <h3 className="font-semibold mb-1">Prévision du mois <span className="badge badge-sm badge-info align-middle">IA</span></h3>
             {!total?.disponible ? (
                 <p className="text-sm text-gray-500">{total?.raison ?? "Pas assez de données pour prévoir."}</p>
@@ -26,7 +26,7 @@ const CartePrevision = ({ prevision }) => {
                     </p>
                     <ul className="text-sm space-y-1">
                         {prevision.parCategorie.slice(0, 4).map((c) => (
-                            <li key={c.categorie} className="flex justify-between">
+                            <li key={c.categorie} className="flex justify-between gap-2">
                                 <span>{capitaliser(c.categorie)}</span>
                                 <span className="font-medium">{formaterMontant(c.valeur)}</span>
                             </li>
@@ -48,10 +48,10 @@ const CarteAnomalies = ({ resultat }) => (
         ) : (
             <ul className="space-y-2">
                 {resultat.anomalies.slice(0, 4).map((a) => (
-                    <li key={a.id} className="text-sm border-l-4 border-orange-400 pl-2">
-                        <div className="flex justify-between">
+                    <li key={a.id} className="text-sm border-l-4 border-orange-400 pl-2 min-w-0 break-words">
+                        <div className="flex flex-wrap justify-between gap-x-2">
                             <span className="font-medium">{formaterMontant(a.montant)} · {capitaliser(a.categorie)}</span>
-                            <span className="text-gray-500">{formaterDate(a.date)}</span>
+                            <span className="text-gray-500 whitespace-nowrap">{formaterDate(a.date)}</span>
                         </div>
                         <div className="text-xs text-gray-500">{a.description ? `${a.description} — ` : ""}{a.raison}</div>
                     </li>

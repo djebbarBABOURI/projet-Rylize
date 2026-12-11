@@ -39,12 +39,12 @@ const TableauDepense = ({
   };
 
   return (
-    <div className="overflow-x-auto">
+    <div className="w-full min-w-0">
       {/* Conteneur flex pour les actions */}
       <div className="flex flex-wrap items-center gap-2 mb-4">
         {/* Bouton Ajouter */}
         <button
-          className="btn btn-primary h-10 w-32 flex border border-transparent bg-blue-600 text-white rounded-md shadow-md hover:bg-blue-700 transition duration-200"
+          className="btn btn-primary h-10 flex-1 sm:flex-none sm:w-32 flex border border-transparent bg-blue-600 text-white rounded-md shadow-md hover:bg-blue-700 transition duration-200"
           onClick={onAdd}
         >
           Ajouter
@@ -53,14 +53,14 @@ const TableauDepense = ({
         {/* Bouton Supprimer Sélectionnés */}
         <button
           disabled={selectedDepenses.size === 0}
-          className="btn btn-danger h-10 w-40 flex items-center justify-center"
+          className="btn btn-danger h-10 flex-1 sm:flex-none flex items-center justify-center whitespace-nowrap"
           onClick={() => document.getElementById('my_modal_1').showModal()}
         >
-          Supprimer Sélectionnés
+          Supprimer<span className="hidden sm:inline">&nbsp;Sélectionnés</span>
         </button>
 
         {/* Export CSV : reprend les filtres actifs */}
-        <a className="btn btn-outline h-10" href={urlExport} download>
+        <a className="btn btn-outline h-10 flex-1 sm:flex-none" href={urlExport} download>
           Exporter en CSV
         </a>
       </div>
@@ -70,12 +70,13 @@ const TableauDepense = ({
         <input
           type="text"
           placeholder="Rechercher une dépense..."
-          className="input input-bordered flex-grow min-w-[150px] w-1/3"
+          className="input input-bordered w-full sm:w-auto sm:flex-1 sm:min-w-[12rem]"
+          aria-label="Rechercher une dépense"
           value={recherche}
           onChange={(e) => onRecherche(e.target.value)}
         />
         <select
-          className="select select-bordered"
+          className="select select-bordered w-full sm:w-auto sm:max-w-[16rem]"
           value={categorieFiltre}
           onChange={(e) => onCategorieFiltre(e.target.value)}
           aria-label="Filtrer par catégorie"
@@ -109,57 +110,94 @@ const TableauDepense = ({
         </div>
       </dialog>
 
-      {/* Tableau des dépenses */}
-      <table className="table">
-        <thead>
-          <tr>
-            <th></th>
-            <th>Montant</th>
-            <th>Catégorie</th>
-            <th>Date</th>
-            <th>Description</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {listDepense.length > 0 ? (
-            listDepense.map((depense) => (
-              <tr key={depense._id}>
-                <td>
-                  <label>
-                    <input
-                      type="checkbox"
-                      className="checkbox"
-                      checked={selectedDepenses.has(depense._id)}
-                      onChange={() => handleCheckboxChange(depense._id)}
-                    />
-                  </label>
-                </td>
-                <td>{formaterMontant(depense.montant)}</td>
-                <td>{capitaliser(depense.categorie)}</td>
-                <td>{formatDate(depense.date)}</td>
-                <td>{depense.description}</td>
-                <td>
-                  <button
-                    onClick={() => onEdit(depense)}
-                    className="btn btn-ghost btn-xs"
-                  >
-                    Modifier
-                  </button>
-                </td>
-              </tr>
-            ))
-          ) : (
+      {/* Mobile (< 768px) : une carte par dépense, plus lisible qu'un tableau à 6 colonnes */}
+      <ul className="md:hidden space-y-2">
+        {listDepense.length > 0 ? (
+          listDepense.map((depense) => (
+            <li key={depense._id} className="flex items-start gap-3 p-3 border border-gray-200 rounded-lg">
+              <input
+                type="checkbox"
+                className="checkbox mt-1 shrink-0"
+                aria-label={`Sélectionner la dépense de ${formaterMontant(depense.montant)}`}
+                checked={selectedDepenses.has(depense._id)}
+                onChange={() => handleCheckboxChange(depense._id)}
+              />
+              <div className="flex-1 min-w-0">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="font-semibold">{formaterMontant(depense.montant)}</span>
+                  <span className="text-sm text-gray-500 whitespace-nowrap">{formatDate(depense.date)}</span>
+                </div>
+                <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span className="badge badge-outline h-auto py-0.5 text-left whitespace-normal">{capitaliser(depense.categorie)}</span>
+                </div>
+                {depense.description && (
+                  <p className="mt-1 text-sm text-gray-600 break-words">{depense.description}</p>
+                )}
+              </div>
+              <button onClick={() => onEdit(depense)} className="btn btn-ghost btn-sm shrink-0">
+                Modifier
+              </button>
+            </li>
+          ))
+        ) : (
+          <li className="text-center py-4">Aucune dépense trouvée.</li>
+        )}
+      </ul>
+
+      {/* Tablette et ordinateur (≥ 768px) : tableau ; seul le tableau défile si l'espace manque */}
+      <div className="hidden md:block overflow-x-auto">
+        <table className="table">
+          <thead>
             <tr>
-              <td colSpan="6" className="text-center">Aucune dépense trouvée.</td>
+              <th></th>
+              <th>Montant</th>
+              <th>Catégorie</th>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Actions</th>
             </tr>
-          )}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {listDepense.length > 0 ? (
+              listDepense.map((depense) => (
+                <tr key={depense._id}>
+                  <td>
+                    <label>
+                      <input
+                        type="checkbox"
+                        className="checkbox"
+                        aria-label={`Sélectionner la dépense de ${formaterMontant(depense.montant)}`}
+                        checked={selectedDepenses.has(depense._id)}
+                        onChange={() => handleCheckboxChange(depense._id)}
+                      />
+                    </label>
+                  </td>
+                  <td className="whitespace-nowrap">{formaterMontant(depense.montant)}</td>
+                  <td>{capitaliser(depense.categorie)}</td>
+                  <td className="whitespace-nowrap">{formatDate(depense.date)}</td>
+                  <td className="max-w-xs break-words">{depense.description}</td>
+                  <td>
+                    <button
+                      onClick={() => onEdit(depense)}
+                      className="btn btn-ghost btn-xs"
+                    >
+                      Modifier
+                    </button>
+                  </td>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td colSpan="6" className="text-center">Aucune dépense trouvée.</td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
 
       {/* Pagination */}
       {pagination && pagination.pages > 1 && (
-        <div className="flex items-center justify-between mt-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 mt-4">
           <span className="text-sm text-gray-600">{pagination.total} dépenses</span>
           <div className="join">
             <button className="join-item btn btn-sm" disabled={pagination.page <= 1} onClick={() => onPage(pagination.page - 1)}>«</button>

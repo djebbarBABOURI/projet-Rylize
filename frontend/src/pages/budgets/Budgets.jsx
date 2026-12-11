@@ -52,8 +52,8 @@ const Budgets = () => {
     };
 
     return (
-        <div className="w-full p-8 bg-white shadow-lg rounded-lg max-w-3xl mx-auto">
-            <div className="flex items-center justify-between mb-4">
+        <div className="w-full p-4 sm:p-8 bg-white shadow-lg rounded-lg max-w-3xl mx-auto">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <h2 className="font-bold text-xl">Budgets mensuels</h2>
                 <input
                     type="month"
@@ -65,8 +65,8 @@ const Budgets = () => {
             </div>
             <hr className="border-t-2 border-gray-300 mb-4" />
 
-            <form onSubmit={enregistrer} className="flex flex-col sm:flex-row gap-2 mb-6">
-                <select className="select select-bordered flex-1" value={categorie} onChange={(e) => setCategorie(e.target.value)}>
+            <form onSubmit={enregistrer} className="flex flex-col md:flex-row gap-2 mb-6">
+                <select className="select select-bordered w-full min-w-0 md:flex-1" value={categorie} onChange={(e) => setCategorie(e.target.value)}>
                     <option value="">Budget global (toutes catégories)</option>
                     {categories.map((c) => (
                         <option key={c._id} value={c.nom}>{capitaliser(c.nom)}</option>
@@ -77,12 +77,12 @@ const Budgets = () => {
                     min="0.01"
                     step="0.01"
                     placeholder="Montant mensuel (€)"
-                    className="input input-bordered flex-1"
+                    className="input input-bordered w-full min-w-0 md:flex-1"
                     value={montant}
                     onChange={(e) => setMontant(e.target.value)}
                     required
                 />
-                <button className="btn bg-blue-600 text-white hover:bg-blue-700">Enregistrer</button>
+                <button className="btn bg-blue-600 text-white hover:bg-blue-700 w-full md:w-auto">Enregistrer</button>
             </form>
 
             {loading ? (

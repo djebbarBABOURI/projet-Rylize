@@ -169,9 +169,9 @@ const Home = () => {
     };
 
     return (
-        <div className='w-full p-12 bg-white shadow-lg rounded-lg max-w-7xl mx-auto'>
+        <div className='w-full p-4 sm:p-6 lg:p-8 bg-white shadow-lg rounded-lg max-w-7xl mx-auto'>
             <div className="w-full mb-4">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                     <h2 className="font-bold text-xl">Liste des dépenses</h2>
                     <FiltrePeriode periode={periode} onChange={changerPeriode} />
                 </div>
@@ -182,7 +182,7 @@ const Home = () => {
             <InsightsML bornes={bornes} version={version} />
 
             <dialog id="my_modal_4" className="modal">
-                <div className="modal-box w-11/12 max-w-5xl">
+                <div className="modal-box w-11/12 max-w-2xl p-4 sm:p-6">
                     <button className="btn btn-sm btn-circle btn-ghost absolute right-2 top-2" onClick={closeModal}>✕</button>
                     <DepenseForm
                         isAjoutDepense={isAjoutDepense}
@@ -192,8 +192,9 @@ const Home = () => {
                 </div>
             </dialog>
 
-            <div className="flex flex-col md:flex-row md:space-x-4">
-                <div className="w-full md:w-2/3 mb-4"> {/* Occupation 2/3 de la largeur pour le tableau */}
+            {/* Empilé jusqu'à 1280px (tableau puis graphiques), côte à côte au-delà */}
+            <div className="flex flex-col xl:flex-row xl:gap-6">
+                <div className="w-full min-w-0 xl:flex-1 mb-4"> {/* Le tableau prend la place restante */}
                     <TableauDepense
                         listDepense={listDepense}
                         formatDate={formatDate}
@@ -211,10 +212,11 @@ const Home = () => {
                     />
                     {loadingDepenses && <p className="text-sm text-gray-500 mt-2">Chargement des dépenses...</p>}
                 </div>
-                <div className="w-full md:w-1/3 mb-4 flex flex-col space-y-4"> {/* Occupation 1/3 de la largeur pour les graphiques */}
-                    <BarChart chartData={dataParCategorie} />
-                    <LineChart chartData={dataParMois} />
-                    <PieChart chartData={dataParCategorie} />
+                {/* Graphiques : 1 colonne sur mobile, 2 sur tablette, colonne latérale sur grand écran */}
+                <div className="w-full xl:w-[26rem] xl:shrink-0 mb-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-4 content-start">
+                    <div className="min-w-0"><BarChart chartData={dataParCategorie} /></div>
+                    <div className="min-w-0"><LineChart chartData={dataParMois} /></div>
+                    <div className="min-w-0 sm:col-span-2 xl:col-span-1"><PieChart chartData={dataParCategorie} /></div>
                 </div>
             </div>
         </div>
