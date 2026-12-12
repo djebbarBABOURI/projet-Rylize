@@ -1,6 +1,7 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { useAuthContext } from "../context/UtilisateurAuthContext";
+import { api } from "../services/api.js";
 
 export const useAjoutDepense = () => {
     const [loadingAjout, setLoadingAjout] = useState(false);
@@ -88,19 +89,8 @@ export const useAjoutDepense = () => {
             setLoadingAjout(true);
 
             try {
-                const res = await fetch(`/api/depenses/ajoutDepense/${authUtilisateur._id}`, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ montant, categorie, date, description }),
-                });
-
-                const data = await res.json();
-                if (!data.error) {
-                    setHasError({ hasError: false, message: " La dépense a été ajouté avec succès!" });
-                }
-                if (data.error) {
-                    throw new Error(data.error);
-                }
+                await api.post(`/api/depenses/ajoutDepense/${authUtilisateur._id}`, { montant, categorie, date, description });
+                setHasError({ hasError: false, message: " La dépense a été ajouté avec succès!" });
 
 
             } catch (error) {

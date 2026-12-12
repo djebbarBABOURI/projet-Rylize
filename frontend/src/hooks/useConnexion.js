@@ -1,6 +1,7 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { useAuthContext } from "../context/UtilisateurAuthContext";
+import { api } from "../services/api.js";
 
 const useConnexion = () => {
     const [loading, setLoading] = useState(false);
@@ -11,16 +12,7 @@ const useConnexion = () => {
         if (!success) return;
         setLoading(true);
         try {
-            const res = await fetch("/api/authautification/connexion", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ email, mdp }),
-            });
-
-            const data = await res.json();
-            if (data.error) {
-                throw new Error(data.error);
-            }
+            const data = await api.post("/api/authautification/connexion", { email, mdp });
 
             localStorage.setItem("Auth-Utilisateur", JSON.stringify(data));
             setAuthUtilisateur(data);

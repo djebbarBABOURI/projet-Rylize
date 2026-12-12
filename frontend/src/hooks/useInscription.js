@@ -1,6 +1,7 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { useAuthContext } from "../context/UtilisateurAuthContext";
+import { api } from "../services/api.js";
 const useInscription = () => {
     const [loading, setLoading] = useState(false);
     const { setAuthUtilisateur } = useAuthContext();
@@ -10,15 +11,7 @@ const useInscription = () => {
 
         setLoading(true);
         try {
-            const res = await fetch("/api/authautification/inscription", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ nom, prenom, email, mdp, confirm_mdp, adresse }),
-            });
-            const data = await res.json();
-            if (data.error) {
-                throw new Error(data.error);
-            }
+            const data = await api.post("/api/authautification/inscription", { nom, prenom, email, mdp, confirm_mdp, adresse });
 
             localStorage.setItem("Auth-Utilisateur", JSON.stringify(data));
             setAuthUtilisateur(data);

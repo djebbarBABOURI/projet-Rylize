@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useAuthContext } from "../context/UtilisateurAuthContext";
+import { api } from "../services/api.js";
 
 const useModifProfil = () => {
     const { authUtilisateur, setAuthUtilisateur } = useAuthContext();
@@ -54,28 +55,21 @@ const useModifProfil = () => {
         setLoading(true);
         try {
             if (handleInputErrorsModif(inputs.nom, inputs.prenom, inputs.email, inputs.adresse) && imageValid) {
-                const response = await fetch(`api/utilisateur/modifUtilisateur/${authUtilisateur._id}`, {
-                    method: 'PATCH',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        nom: inputs.nom,
-                        prenom: inputs.prenom,
-                        email: inputs.email,
-                        adresse: inputs.adresse,
-                        imgProfil: inputs.imgProfil,
-                    }),
-                }).then((res) => res.json());
+                const response = await api.patch(`/api/utilisateur/modifUtilisateur/${authUtilisateur._id}`, {
+                    nom: inputs.nom,
+                    prenom: inputs.prenom,
+                    email: inputs.email,
+                    adresse: inputs.adresse,
+                    imgProfil: inputs.imgProfil,
+                });
 
-                if (!response.error) {
-                    setAuthUtilisateur(response);
-                    localStorage.setItem("Auth-Utilisateur", JSON.stringify(response));
-                    setModifHasError({ hasError: false, message: 'La modification du profil a été faite avec succès!' });
-                }
+                setAuthUtilisateur(response);
+                localStorage.setItem("Auth-Utilisateur", JSON.stringify(response));
+                setModifHasError({ hasError: false, message: 'La modification du profil a été faite avec succès!' });
             }
         } catch (error) {
             console.error('Erreur lors de la mise à jour :', error);
+            setModifHasError({ hasError: true, message: error.message });
         } finally {
             setLoading(false);
         }

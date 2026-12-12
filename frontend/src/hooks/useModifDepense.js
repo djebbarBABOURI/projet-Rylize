@@ -1,5 +1,6 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
+import { api } from "../services/api.js";
 
 export const useModifDepense = () => {
     const [loadingModif, setLoadingModif] = useState(false);
@@ -82,19 +83,8 @@ export const useModifDepense = () => {
             setLoadingModif(true);
 
             try {
-                const res = await fetch(`/api/depenses/modifierDepense/${id_modif}`, {
-                    method: "PATCH",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ montant, categorie, date, description }),
-                });
-
-                const data = await res.json();
-                if (!data.error) {
-                    setModifDepHasError({ hasError: false, message: " La dépense a été modifié avec succès!" });
-                }
-                if (data.error) {
-                    throw new Error(data.error);
-                }
+                await api.patch(`/api/depenses/modifierDepense/${id_modif}`, { montant, categorie, date, description });
+                setModifDepHasError({ hasError: false, message: " La dépense a été modifié avec succès!" });
 
 
             } catch (error) {
